@@ -282,22 +282,18 @@
         align-items: center;
         gap: 12px;
         min-width: 150px;
+        margin-right: 60px;
     }
 
-    .nav-logo-text {
-        font-family: 'Syncopate', sans-serif;
-        font-weight: 700;
-        font-size: 14px;
-        letter-spacing: 0.3em;
-        background: linear-gradient(90deg, #ff2d95, #7a5cff, #4e9eff);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+    .nav-logo-img {
+        height: 50px;
+        max-width: 200px;
         filter: drop-shadow(0 0 20px rgba(78, 158, 255, 0.3));
         transition: all 0.3s ease;
+        object-fit: contain;
     }
 
-    .nav-logo-text:hover {
+    .nav-logo-img:hover {
         filter: drop-shadow(0 0 30px rgba(78, 158, 255, 0.6));
         transform: scale(1.05);
     }
@@ -306,6 +302,13 @@
         display: flex;
         align-items: center;
         gap: 40px;
+    }
+
+    .theme-toggle {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
     }
 
     .nav-link {
@@ -374,7 +377,14 @@
     }
 
     .profile-button {
-        margin-right: 12px;
+        margin-right: 0;
+    }
+
+    .nav-button {
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .start-project-button {
@@ -392,16 +402,17 @@
         width: 100%;
         height: 400px;
         position: relative;
-        text-align: center;
+        text-align: right;
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-end;
         overflow: visible;
+        padding-right: 100px;
     }
 
     .inner {
-        --w: 100px;
-        --h: 150px;
+        --w: 180px;
+        --h: 160px;
         --translateZ: calc((var(--w) + var(--h)) + 0px);
         --rotateX: -15deg;
         --perspective: 1000px;
@@ -427,13 +438,22 @@
 
     .card {
         position: absolute;
-        border: 2px solid rgb(var(--color-card));
+        border: 1px solid rgba(78, 158, 255, 0.4);
         border-radius: 12px;
         overflow: hidden;
         inset: 0;
         transform: rotateY(calc((360deg / var(--quantity)) * var(--index)))
             translateZ(var(--translateZ));
         background: url('image/card-image.jpg') center/cover no-repeat;
+        box-shadow: 0 0 30px rgba(78, 158, 255, 0.3);
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(5, 5, 5, 0.1), rgba(5, 5, 5, 0.2));
+        z-index: 1;
     }
 
     .img {
@@ -448,6 +468,168 @@
         height: 100%;
         object-fit: cover;
         display: block;
+    }
+
+    /* Phone screen styling */
+    .phone-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .phone {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 400px;
+        width: 220px;
+        border: 2px solid rgba(78, 158, 255, 0.5);
+        border-radius: 20px;
+        background: rgba(30, 30, 30, 0.9);
+        box-shadow: 5px 5px 2.5px 6px rgba(78, 158, 255, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .phone:hover {
+        transform: translateY(-10px);
+        box-shadow: 5px 15px 2.5px 6px rgba(78, 158, 255, 0.4);
+    }
+
+    .phone-notch {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 2px solid rgba(78, 158, 255, 0.5);
+        background: rgba(78, 158, 255, 0.3);
+        width: 80px;
+        height: 8px;
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+    }
+
+    .phone-button-top {
+        position: absolute;
+        right: -8px;
+        top: 56px;
+        border: 2px solid rgba(78, 158, 255, 0.5);
+        height: 28px;
+        border-radius: 6px;
+        background: rgba(30, 30, 30, 0.9);
+    }
+
+    .phone-button-bottom {
+        position: absolute;
+        right: -8px;
+        bottom: 144px;
+        border: 2px solid rgba(78, 158, 255, 0.5);
+        height: 40px;
+        border-radius: 6px;
+        background: rgba(30, 30, 30, 0.9);
+    }
+
+    .phone-content {
+        padding: 20px;
+        color: white;
+        text-align: left;
+        overflow-y: auto;
+        height: 100%;
+    }
+
+    .phone-content h4 {
+        font-family: 'Syncopate', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+        color: rgba(78, 158, 255, 0.9);
+    }
+
+    .phone-content ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .phone-content li {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.75rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 10px;
+        padding-left: 15px;
+        position: relative;
+    }
+
+    .phone-content li::before {
+        content: '•';
+        position: absolute;
+        left: 0;
+        color: rgba(78, 158, 255, 0.8);
+    }
+
+    /* Dark/Light mode toggle - From Uiverse.io by yasha_8286 */
+    .switch-container {
+        position: relative;
+    }
+
+    .switch-container input {
+        display: none;
+    }
+
+    .switch {
+        position: relative;
+        width: 30px;
+        height: 50px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 3px;
+        cursor: pointer;
+        transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(78, 158, 255, 0.3);
+    }
+
+    .switch .toggle {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+    }
+
+    .switch svg {
+        width: 16px;
+        height: 16px;
+        fill: #4e9eff;
+        opacity: 0.8;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    }
+
+    .switch-container input:checked + .switch {
+        background: linear-gradient(135deg, rgba(78, 158, 255, 0.3), rgba(122, 92, 255, 0.3));
+    }
+
+    .switch-container input:checked + .switch .toggle {
+        transform: translateY(20px);
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    .switch-container input:checked + .switch svg {
+        transform: rotate(90deg);
+        opacity: 1;
+        fill: #7a5cff;
     }
 </style>
 <div class="noise-overlay" data-kid="1" data-name="grainy visual texture overlay">
@@ -464,7 +646,7 @@
 </div>
 <nav class="nav-bar" data-kid="nav-bar" data-name="main navigation bar">
     <div class="nav-logo" data-kid="nav-logo" data-name="logo container">
-        <span class="nav-logo-text" data-kid="nav-logo-text" data-name="cogeniss logo text">COGENISS</span>
+        <img src="https://cogneiss.com/wp-content/uploads/2023/05/Cogneiss-Logo-02-1.png" alt="Cogneiss Logo" class="nav-logo-img">
     </div>
     <div class="nav-links" data-kid="nav-links" data-name="navigation links container">
         <a href="#home" class="nav-link active" data-kid="nav-link-home" data-name="home nav link">Home</a>
@@ -474,8 +656,20 @@
         <a href="#technologies" class="nav-link" data-kid="nav-link-technologies" data-name="technologies nav link">Technologies</a>
         <a href="#about" class="nav-link" data-kid="nav-link-about" data-name="about nav link">About</a>
         <a href="#contact" class="nav-link" data-kid="nav-link-contact" data-name="contact nav link">Contact</a>
-        <button class="nav-button profile-button" data-kid="nav-button-profile" data-name="profile button">Profile</button>
         <button class="nav-button start-project-button" data-kid="nav-button-start-project" data-name="start your project button">Start Your Project</button>
+    </div>
+    <!-- From Uiverse.io by yasha_8286 -->
+    <div class="theme-toggle">
+        <label class="switch-container">
+            <input type="checkbox" />
+            <div class="switch">
+                <div class="toggle">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.88 12l-5.3 5.29a1 1 0 01-1.41-1.42L13.05 12 9.17 8.12a1 1 0 111.41-1.41l5.3 5.29a1 1 0 010 1.42z"></path>
+                    </svg>
+                </div>
+            </div>
+        </label>
     </div>
 </nav>
 <div data-dynamic="true" data-kid="7" data-name="three.js 3d particle canvas container" data-reason="canvas content and internal rendering managed by Three.js" id="canvas-container">
@@ -504,14 +698,35 @@
             <p class="editorial-subheading ml-1 md:ml-3" data-kid="13-1-1-2" data-name="inception section subheading">
                 harnessing Generative AI, Big Data, and NLP.
             </p>
+            <div class="mt-6 ml-1 md:ml-3" style="max-width: 600px;">
+                <p style="font-family: 'Space Grotesk', sans-serif; font-size: 1rem; line-height: 1.6; color: rgba(255, 255, 255, 0.8); margin-bottom: 1.5rem;">
+                    Cogneiss Systems provides custom digital solutions, specializing in website development, mobile apps, and branding strategy to bring your business idea to life.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <button class="nav-button start-project-button">
+                        Schedule a call
+                    </button>
+                    <p style="font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); margin-top: 0.5rem;">
+                        No Obligation, 30 Min Free Call
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
     <!-- Section 2: SYMMETRY -->
     <section class="section-container flex items-center justify-center" data-kid="13-2" data-name="symmetry section container" id="sec-1">
-        <div class="w-full" data-kid="13-2-1" data-name="symmetry content wrapper">
+        <div class="w-full flex items-center justify-between px-20" data-kid="13-2-1" data-name="symmetry content wrapper">
+            <div class="text-left">
+                <h2 class="editorial-heading" style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;">
+                    Our Recent Work
+                </h2>
+                <button class="nav-button start-project-button" style="margin-top: 2rem;">
+                    Arrange a free strategy session
+                </button>
+            </div>
             <!-- From Uiverse.io by ilkhoeri -->
             <div class="wrapper">
-                <div class="inner" style="--quantity: 10;">
+                <div class="inner" style="--quantity: 5;">
                     <div class="card" style="--index: 0;--color-card: 142, 249, 252;">
                         <div class="img"><img src="/image/card-image.jpg" alt="Card image"></div>
                     </div>
@@ -527,34 +742,74 @@
                     <div class="card" style="--index: 4;--color-card: 252, 252, 142;">
                         <div class="img"><img src="/image/card-image.jpg" alt="Card image"></div>
                     </div>
-                    <div class="card" style="--index: 5;--color-card: 252, 208, 142;">
-                        <div class="img"><img src="/image/card-image.jpg" alt="Card image"></div>
-                    </div>
-                    <div class="card" style="--index: 6;--color-card: 252, 142, 142;">
-                        <div class="img"><img src="/image/card-image.jpg" alt="Card image"></div>
-                    </div>
-                    <div class="card" style="--index: 7;--color-card: 252, 142, 239;">
-                        <div class="img"><img src="/image/card-image.jpg" alt="Card image"></div>
-                    </div>
-                    <div class="card" style="--index: 8;--color-card: 204, 142, 252;">
-                        <div class="img"><img src="/image/card-image.jpg" alt="Card image"></div>
-                    </div>
-                    <div class="card" style="--index: 9;--color-card: 142, 202, 252;">
-                        <div class="img"><img src="/image/card-image.jpg" alt="Card image"></div>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
     <!-- Section 3: COMPLEXITY -->
-    <section class="section-container flex items-start" data-kid="13-3" data-name="complexity section container" id="sec-2">
-        <div class="w-full" data-kid="13-3-1" data-name="complexity content wrapper">
-            <h1 class="editorial-heading" data-kid="13-3-1-1" data-name="complexity section heading">
-                COMPLEXITY
-            </h1>
-            <p class="editorial-subheading ml-1 md:ml-3" data-kid="13-3-1-2" data-name="complexity section subheading">
-                The fluid architecture of light.
-            </p>
+    <section class="section-container flex flex-col items-center justify-center" data-kid="13-3" data-name="complexity section container" id="sec-2">
+        <div class="w-full flex flex-col items-center justify-center" data-kid="13-3-1" data-name="complexity content wrapper">
+            <div class="text-center mb-12">
+                <h2 class="editorial-heading" style="font-family: 'Syncopate', sans-serif; font-size: clamp(1rem, 2.5vw, 1.5rem); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; border: 2px solid rgba(78, 158, 255, 0.5); padding: 1rem 2rem; border-radius: 4px; background: linear-gradient(135deg, var(--accent), #7a5cff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    AI-FIRST COGNITIVE INTELLIGENCE
+                </h2>
+                <h3 class="editorial-subheading mt-6" style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.9);">
+                    Process We Follow
+                </h3>
+                <p class="mt-4 mx-auto" style="font-family: 'Space Grotesk', sans-serif; font-size: 1rem; line-height: 1.6; color: rgba(255, 255, 255, 0.7); max-width: 600px; text-align: center;">
+                    At Cogneiss, our process is a structured journey tailored to your needs. We start by understanding your goals, then strategize, design, develop, and iterate until we deliver exceptional results.
+                </p>
+                <button class="nav-button start-project-button mt-6">
+                    Learn More
+                </button>
+            </div>
+            <!-- From Uiverse.io by mobinkakei -->
+            <div class="phone-container">
+                <div class="phone">
+                    <span class="phone-notch"></span>
+                    <span class="phone-button-top"></span>
+                    <span class="phone-button-bottom"></span>
+                    <div class="phone-content">
+                        <h4>Better Customer Satisfaction</h4>
+                        <ul>
+                            <li>Gain competitive advantage</li>
+                            <li>Increase customer satisfaction</li>
+                            <li>Respond to changing consumer needs</li>
+                            <li>Enhance your customer experience</li>
+                            <li>Disrupt your market</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="phone">
+                    <span class="phone-notch"></span>
+                    <span class="phone-button-top"></span>
+                    <span class="phone-button-bottom"></span>
+                    <div class="phone-content">
+                        <h4>Improve Business Performance</h4>
+                        <ul>
+                            <li>Upgrade your legacy systems</li>
+                            <li>Enhance productivity</li>
+                            <li>Gain valuable data insights</li>
+                            <li>Cut costs and increase efficiency</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="phone">
+                    <span class="phone-notch"></span>
+                    <span class="phone-button-top"></span>
+                    <span class="phone-button-bottom"></span>
+                    <div class="phone-content">
+                        <h4>Launch</h4>
+                        <ul>
+                            <li>New ideas</li>
+                            <li>Craft your dream product</li>
+                            <li>Build a prototype</li>
+                            <li>Create an MVP (minimum viable product)</li>
+                            <li>Launch new tech initiatives</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
     <!-- Section 4: TRANSCENDENCE -->
@@ -631,6 +886,9 @@
         uniform float uTime;
         uniform float uMorph;
         uniform float uPixelRatio;
+        uniform vec3 uMousePos;
+        uniform float uMouseRadius;
+        uniform float uMouseStrength;
         
         attribute float aSize;
         attribute vec3 aColor;
@@ -659,6 +917,14 @@
             // Subtle ambient movement
             float breathing = sin(uTime * 0.5 + aRandom * 50.0) * 0.1;
             pos += normalize(pos) * breathing;
+            
+            // Mouse repulsion effect
+            float distToMouse = distance(pos, uMousePos);
+            if(distToMouse < uMouseRadius) {
+                float repulsionStrength = (1.0 - distToMouse / uMouseRadius) * uMouseStrength;
+                vec3 dir = normalize(pos - uMousePos);
+                pos += dir * repulsionStrength;
+            }
             
             vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
             
@@ -759,7 +1025,10 @@
         uniforms: {
             uTime: { value: 0 },
             uMorph: { value: 0 },
-            uPixelRatio: { value: renderer.getPixelRatio() }
+            uPixelRatio: { value: renderer.getPixelRatio() },
+            uMousePos: { value: new THREE.Vector3(9999, 9999, 9999) },
+            uMouseRadius: { value: 3.0 },
+            uMouseStrength: { value: 2.0 }
         },
         transparent: true,
         blending: THREE.AdditiveBlending,
@@ -768,6 +1037,27 @@
 
     const particles = new THREE.Points(geometry, material);
     scene.add(particles);
+
+    // --- MOUSE TRACKING FOR REPULSION ---
+    const mouse = new THREE.Vector2();
+    const raycaster = new THREE.Raycaster();
+    const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    const targetMousePos = new THREE.Vector3(9999, 9999, 9999);
+    const currentMousePos = new THREE.Vector3(9999, 9999, 9999);
+    const mouseLerpFactor = 0.1;
+
+    window.addEventListener('mousemove', (event) => {
+        mouse.x = (event.clientX / width) * 2 - 1;
+        mouse.y = -(event.clientY / height) * 2 + 1;
+
+        raycaster.setFromCamera(mouse, camera);
+        const intersection = new THREE.Vector3();
+        raycaster.ray.intersectPlane(plane, intersection);
+        
+        if (intersection) {
+            targetMousePos.copy(intersection);
+        }
+    });
 
     // --- POST PROCESSING ---
     const composer = new EffectComposer(renderer);
@@ -890,6 +1180,10 @@
         const elapsed = clock.getElapsedTime();
         material.uniforms.uTime.value = elapsed;
         material.uniforms.uMorph.value = morphObj.value;
+        
+        // Smooth mouse position interpolation for fluid repulsion
+        currentMousePos.lerp(targetMousePos, mouseLerpFactor);
+        material.uniforms.uMousePos.value.copy(currentMousePos);
         
         particles.rotation.y += 0.001;
         particles.rotation.z += 0.0005;
