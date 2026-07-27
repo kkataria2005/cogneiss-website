@@ -631,6 +631,175 @@
         opacity: 1;
         fill: #7a5cff;
     }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .nav-bar {
+            padding: 0 30px;
+        }
+
+        .nav-logo {
+            margin-right: 30px;
+        }
+
+        .nav-links {
+            gap: 20px;
+        }
+
+        .nav-link {
+            font-size: 9px;
+            letter-spacing: 0.3em;
+        }
+
+        .section-container {
+            padding: 0 8%;
+        }
+
+        .phone-container {
+            gap: 30px;
+        }
+
+        .phone {
+            height: 350px;
+            width: 180px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .nav-bar {
+            height: 70px;
+            padding: 0 20px;
+        }
+
+        .nav-logo-img {
+            height: 40px;
+            max-width: 150px;
+        }
+
+        .nav-links {
+            display: none;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            flex-direction: column;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .nav-link {
+            font-size: 12px;
+            padding: 10px 0;
+        }
+
+        .nav-button {
+            width: 100%;
+            margin: 0;
+        }
+
+        .theme-toggle {
+            position: relative;
+            right: auto;
+            top: auto;
+            transform: none;
+        }
+
+        .section-container {
+            padding: 0 5%;
+        }
+
+        .phone-container {
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .phone {
+            height: 380px;
+            width: 200px;
+        }
+
+        .branding {
+            top: 80px;
+            left: 20px;
+            font-size: 10px;
+        }
+
+        .scroll-indicator {
+            bottom: 20px;
+            right: 20px;
+            font-size: 10px;
+        }
+
+        .editorial-grid-line {
+            display: none;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .nav-bar {
+            height: 60px;
+            padding: 0 15px;
+        }
+
+        .nav-logo-img {
+            height: 35px;
+            max-width: 120px;
+        }
+
+        .section-container {
+            padding: 0 15px;
+        }
+
+        .phone {
+            height: 350px;
+            width: 170px;
+        }
+
+        .phone-content h4 {
+            font-size: 0.8rem;
+        }
+
+        .phone-content li {
+            font-size: 0.65rem;
+        }
+
+        .editorial-heading {
+            font-size: clamp(1.5rem, 6vw, 2.5rem);
+        }
+
+        .editorial-subheading {
+            font-size: clamp(0.7rem, 2vw, 1rem);
+        }
+    }
+
+    /* Mobile menu toggle button */
+    .mobile-menu-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 101;
+    }
+
+    .mobile-menu-toggle span {
+        width: 25px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.8);
+        transition: all 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+        .mobile-menu-toggle {
+            display: flex;
+        }
+    }
 </style>
 <div class="noise-overlay" data-kid="1" data-name="grainy visual texture overlay">
 </div>
@@ -648,7 +817,12 @@
     <div class="nav-logo" data-kid="nav-logo" data-name="logo container">
         <img src="https://cogneiss.com/wp-content/uploads/2023/05/Cogneiss-Logo-02-1.png" alt="Cogneiss Logo" class="nav-logo-img">
     </div>
-    <div class="nav-links" data-kid="nav-links" data-name="navigation links container">
+    <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="nav-links" id="nav-links" data-kid="nav-links" data-name="navigation links container">
         <a href="#home" class="nav-link active" data-kid="nav-link-home" data-name="home nav link">Home</a>
         <a href="#portfolio" class="nav-link" data-kid="nav-link-portfolio" data-name="portfolio nav link">Portfolio</a>
         <a href="#services" class="nav-link" data-kid="nav-link-services" data-name="services nav link">Services</a>
@@ -657,19 +831,19 @@
         <a href="#about" class="nav-link" data-kid="nav-link-about" data-name="about nav link">About</a>
         <a href="#contact" class="nav-link" data-kid="nav-link-contact" data-name="contact nav link">Contact</a>
         <button class="nav-button start-project-button" data-kid="nav-button-start-project" data-name="start your project button">Start Your Project</button>
-    </div>
-    <!-- From Uiverse.io by yasha_8286 -->
-    <div class="theme-toggle">
-        <label class="switch-container">
-            <input type="checkbox" />
-            <div class="switch">
-                <div class="toggle">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.88 12l-5.3 5.29a1 1 0 01-1.41-1.42L13.05 12 9.17 8.12a1 1 0 111.41-1.41l5.3 5.29a1 1 0 010 1.42z"></path>
-                    </svg>
+        <!-- From Uiverse.io by yasha_8286 -->
+        <div class="theme-toggle">
+            <label class="switch-container">
+                <input type="checkbox" />
+                <div class="switch">
+                    <div class="toggle">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15.88 12l-5.3 5.29a1 1 0 01-1.41-1.42L13.05 12 9.17 8.12a1 1 0 111.41-1.41l5.3 5.29a1 1 0 010 1.42z"></path>
+                        </svg>
+                    </div>
                 </div>
-            </div>
-        </label>
+            </label>
+        </div>
     </div>
 </nav>
 <div data-dynamic="true" data-kid="7" data-name="three.js 3d particle canvas container" data-reason="canvas content and internal rendering managed by Three.js" id="canvas-container">
@@ -746,81 +920,105 @@
             </div>
         </div>
     </section>
-    <!-- Section 3: COMPLEXITY -->
-    <section class="section-container flex flex-col items-center justify-center" data-kid="13-3" data-name="complexity section container" id="sec-2">
-        <div class="w-full flex flex-col items-center justify-center" data-kid="13-3-1" data-name="complexity content wrapper">
-            <div class="text-center mb-12">
-                <h2 class="editorial-heading" style="font-family: 'Syncopate', sans-serif; font-size: clamp(1rem, 2.5vw, 1.5rem); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; border: 2px solid rgba(78, 158, 255, 0.5); padding: 1rem 2rem; border-radius: 4px; background: linear-gradient(135deg, var(--accent), #7a5cff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                    AI-FIRST COGNITIVE INTELLIGENCE
-                </h2>
-                <h3 class="editorial-subheading mt-6" style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.9);">
-                    Process We Follow
-                </h3>
-                <p class="mt-4 mx-auto" style="font-family: 'Space Grotesk', sans-serif; font-size: 1rem; line-height: 1.6; color: rgba(255, 255, 255, 0.7); max-width: 600px; text-align: center;">
-                    At Cogneiss, our process is a structured journey tailored to your needs. We start by understanding your goals, then strategize, design, develop, and iterate until we deliver exceptional results.
-                </p>
-                <button class="nav-button start-project-button mt-6">
-                    Learn More
-                </button>
+    
+    <!-- White Reveal Transition Overlay -->
+    <div id="white-reveal-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #FFFFFF; z-index: 9999; transform: translateY(100%); pointer-events: none;"></div>
+    
+    <!-- Section 4: TRANSCENDENCE -->
+    <section class="section-container" data-kid="13-4" data-name="transcendence section container" id="sec-3" style="background: #FFFFFF; min-height: 100vh; position: relative; font-family: 'Inter', sans-serif;">
+        <!-- Interactive Navbar -->
+        <header class="fixed top-0 inset-x-0 z-10 px-5 sm:px-8 py-4 sm:py-5 flex flex-row justify-between items-center bg-transparent" style="position: absolute;">
+            <div class="flex flex-row gap-3 items-center">
+                <span class="text-[21px] sm:text-[26px] tracking-tight text-black font-medium select-none">
+                    Mainframe®
+                </span>
+                <span class="text-[25px] sm:text-[30px] text-black select-none tracking-[-0.02em] font-medium leading-none mb-1">
+                    ✳
+                </span>
             </div>
-            <!-- From Uiverse.io by mobinkakei -->
-            <div class="phone-container">
-                <div class="phone">
-                    <span class="phone-notch"></span>
-                    <span class="phone-button-top"></span>
-                    <span class="phone-button-bottom"></span>
-                    <div class="phone-content">
-                        <h4>Better Customer Satisfaction</h4>
-                        <ul>
-                            <li>Gain competitive advantage</li>
-                            <li>Increase customer satisfaction</li>
-                            <li>Respond to changing consumer needs</li>
-                            <li>Enhance your customer experience</li>
-                            <li>Disrupt your market</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="phone">
-                    <span class="phone-notch"></span>
-                    <span class="phone-button-top"></span>
-                    <span class="phone-button-bottom"></span>
-                    <div class="phone-content">
-                        <h4>Improve Business Performance</h4>
-                        <ul>
-                            <li>Upgrade your legacy systems</li>
-                            <li>Enhance productivity</li>
-                            <li>Gain valuable data insights</li>
-                            <li>Cut costs and increase efficiency</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="phone">
-                    <span class="phone-notch"></span>
-                    <span class="phone-button-top"></span>
-                    <span class="phone-button-bottom"></span>
-                    <div class="phone-content">
-                        <h4>Launch</h4>
-                        <ul>
-                            <li>New ideas</li>
-                            <li>Craft your dream product</li>
-                            <li>Build a prototype</li>
-                            <li>Create an MVP (minimum viable product)</li>
-                            <li>Launch new tech initiatives</li>
-                        </ul>
-                    </div>
-                </div>
+
+            <nav class="hidden md:flex flex-row text-[23px] text-black">
+                <a href="#" class="hover:opacity-60 transition-opacity">Labs</a>
+                <span class="opacity-40">&nbsp;,&nbsp;</span>
+                <a href="#" class="hover:opacity-60 transition-opacity">Studio</a>
+                <span class="opacity-40">&nbsp;,&nbsp;</span>
+                <a href="#" class="hover:opacity-60 transition-opacity">Openings</a>
+                <span class="opacity-40">&nbsp;,&nbsp;</span>
+                <a href="#" class="hover:opacity-60 transition-opacity">Shop</a>
+            </nav>
+
+            <a href="#" class="hidden md:block text-[23px] text-black underline underline-offset-2 hover:opacity-60 transition-opacity">
+                Get in touch
+            </a>
+
+            <button id="mobile-menu-btn" class="md:hidden flex flex-col gap-1.5">
+                <span class="w-6 h-[2px] bg-black transition-all duration-300"></span>
+                <span class="w-6 h-[2px] bg-black transition-all duration-300"></span>
+                <span class="w-6 h-[2px] bg-black transition-all duration-300"></span>
+            </button>
+        </header>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="fixed inset-0 z-[9] bg-white/95 backdrop-blur-sm transition-all duration-300 md:hidden opacity-0 pointer-events-none">
+            <div class="flex flex-col items-center justify-center h-full gap-6 text-2xl text-black">
+                <a href="#" class="hover:opacity-60 transition-opacity">Labs</a>
+                <a href="#" class="hover:opacity-60 transition-opacity">Studio</a>
+                <a href="#" class="hover:opacity-60 transition-opacity">Openings</a>
+                <a href="#" class="hover:opacity-60 transition-opacity">Shop</a>
+                <a href="#" class="hover:opacity-60 transition-opacity">Get in touch</a>
             </div>
         </div>
-    </section>
-    <!-- Section 4: TRANSCENDENCE -->
-    <section class="section-container flex items-center text-center" data-kid="13-4" data-name="transcendence section container" id="sec-3">
-        <div class="w-full" data-kid="13-4-1" data-name="transcendence content wrapper">
-            <h1 class="editorial-heading" data-kid="13-4-1-1" data-name="transcendence section heading">
-                TRANSCENDENCE
-            </h1>
-            <p class="editorial-subheading" data-kid="13-4-1-2" data-name="transcendence section subheading">
-                Beyond the observable core.
-            </p>
+
+        <!-- Background Video -->
+        <div class="order-last lg:order-none relative lg:absolute lg:inset-0 lg:z-0 overflow-hidden pointer-events-none w-full aspect-square md:aspect-video lg:aspect-auto lg:h-full bg-neutral-50 lg:bg-transparent">
+            <video id="hero-video" muted playsInline preload="auto" class="w-full h-full object-cover object-right lg:object-right-bottom">
+                <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260601_110537_3a579fa0-7bbc-4d94-9d25-0e816c7840f5.mp4" type="video/mp4" />
+            </video>
+        </div>
+
+        <!-- Main Content -->
+        <div class="relative z-10 flex flex-col order-first lg:order-none w-full bg-white lg:bg-transparent pb-8 lg:pb-0 lg:min-h-screen">
+            <main id="spade-hero" class="w-full max-w-7xl mx-auto px-6 py-12 flex-1 flex flex-col justify-center">
+                <div id="headline-container" class="opacity-0 translate-y-5 transition-all duration-600">
+                    <h1 id="typewriter-text" class="text-5xl md:text-6xl lg:text-[76px] font-normal tracking-tight text-black leading-[1.08] mb-8 select-none w-full whitespace-pre-wrap"></h1>
+                    <span id="cursor" class="inline-block w-[2px] h-[1.1em] bg-black align-middle ml-[2px] animate-blink hidden"></span>
+                </div>
+
+                <div id="description-container" class="opacity-0 translate-y-5 transition-all duration-600 delay-100">
+                    <p class="text-lg md:text-xl text-[#5A635A] leading-relaxed font-normal mb-14 max-w-2xl">
+                        Whether you have questions, feedback, <br />
+                        drop us a message and we'll get back to you as soon as possible.
+                    </p>
+                </div>
+
+                <div class="mb-8">
+                    <h2 class="text-2xl font-medium tracking-tight mb-2 text-black">
+                        What sort of service?
+                    </h2>
+                    <p class="opacity-85 text-[#738273] mb-8">
+                        Select all that apply
+                    </p>
+
+                    <div id="service-pills" class="flex flex-wrap gap-3">
+                        <button class="service-pill px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer bg-white text-[#1C2E1E] border border-[#F1F3F1] hover:bg-[#F1F3F1]/55" data-service="Brand">Brand</button>
+                        <button class="service-pill px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer bg-white text-[#1C2E1E] border border-[#F1F3F1] hover:bg-[#F1F3F1]/55" data-service="Digital">Digital</button>
+                        <button class="service-pill px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer bg-white text-[#1C2E1E] border border-[#F1F3F1] hover:bg-[#F1F3F1]/55" data-service="Campaign">Campaign</button>
+                        <button class="service-pill px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer bg-white text-[#1C2E1E] border border-[#F1F3F1] hover:bg-[#F1F3F1]/55" data-service="Other">Other</button>
+                    </div>
+                </div>
+
+                <div id="feedback-container">
+                    <p id="placeholder-text" class="text-xs italic text-[#738273] opacity-50">
+                        Please click to select services above.
+                    </p>
+                    <div id="selection-banner" class="bg-[#FAFBF9] border border-[#F1F3F1] rounded-2xl p-4 hidden">
+                        <p id="selection-text" class="text-sm text-[#1C2E1E] mb-3"></p>
+                        <button class="text-[#4D6D47] uppercase text-xs font-medium hover:opacity-70 transition-opacity">
+                            Let's Go →
+                        </button>
+                    </div>
+                </div>
+            </main>
         </div>
     </section>
     <!-- Section 5: CTA -->
@@ -836,6 +1034,177 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js">
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js">
+</script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+    .animate-blink { animation: blink 1s step-end infinite; }
+</style>
+
+<script>
+// Hero Section JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+    // Typewriter effect
+    const typewriterText = document.getElementById('typewriter-text');
+    const cursor = document.getElementById('cursor');
+    const headlineContainer = document.getElementById('headline-container');
+    const descriptionContainer = document.getElementById('description-container');
+    const textToType = "we'd love to\nhear from you!";
+    let charIndex = 0;
+    
+    function typeWriter() {
+        if (charIndex < textToType.length) {
+            typewriterText.textContent = textToType.slice(0, charIndex + 1);
+            charIndex++;
+            setTimeout(typeWriter, 38);
+        } else {
+            cursor.classList.add('hidden');
+        }
+    }
+    
+    // Start animations when section is visible
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    headlineContainer.classList.remove('opacity-0', 'translate-y-5');
+                    cursor.classList.remove('hidden');
+                    typeWriter();
+                }, 600);
+                
+                setTimeout(() => {
+                    descriptionContainer.classList.remove('opacity-0', 'translate-y-5');
+                }, 1000);
+                
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+    
+    const heroSection = document.getElementById('sec-3');
+    if (heroSection) {
+        observer.observe(heroSection);
+    }
+    
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+    let isMenuOpen = false;
+    
+    if (mobileMenuBtn && mobileMenuOverlay) {
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            const spans = mobileMenuBtn.querySelectorAll('span');
+            
+            if (isMenuOpen) {
+                mobileMenuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenuOverlay.classList.add('opacity-100', 'pointer-events-auto');
+                spans[0].classList.add('rotate-45', 'translate-y-[7px]');
+                spans[1].classList.add('opacity-0');
+                spans[2].classList.add('-rotate-45', '-translate-y-[7px]');
+            } else {
+                mobileMenuOverlay.classList.add('opacity-0', 'pointer-events-none');
+                mobileMenuOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+                spans[0].classList.remove('rotate-45', 'translate-y-[7px]');
+                spans[1].classList.remove('opacity-0');
+                spans[2].classList.remove('-rotate-45', '-translate-y-[7px]');
+            }
+        });
+    }
+    
+    // Video scrubbing
+    const video = document.getElementById('hero-video');
+    let prevX = 0;
+    
+    if (video) {
+        window.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 1024) return;
+            
+            const currentX = e.clientX;
+            const deltaX = currentX - prevX;
+            prevX = currentX;
+            
+            const duration = video.duration || 1;
+            const targetTime = video.currentTime + (deltaX / window.innerWidth) * 0.8 * duration;
+            const clampedTime = Math.max(0, Math.min(duration, targetTime));
+            video.currentTime = clampedTime;
+        });
+        
+        // Mobile autoplay
+        if (window.innerWidth < 1024) {
+            video.autoplay = true;
+            video.play();
+        }
+    }
+    
+    // Service pills selection
+    const servicePills = document.querySelectorAll('.service-pill');
+    const selectedServices = [];
+    const placeholderText = document.getElementById('placeholder-text');
+    const selectionBanner = document.getElementById('selection-banner');
+    const selectionText = document.getElementById('selection-text');
+    
+    servicePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            const service = pill.getAttribute('data-service');
+            
+            if (selectedServices.includes(service)) {
+                selectedServices.splice(selectedServices.indexOf(service), 1);
+                pill.classList.remove('bg-[#1C2E1E]', 'text-white', 'shadow-md', 'shadow-emerald-950/5');
+                pill.classList.add('bg-white', 'text-[#1C2E1E]', 'border', 'border-[#F1F3F1]', 'hover:bg-[#F1F3F1]/55');
+            } else {
+                selectedServices.push(service);
+                pill.classList.add('bg-[#1C2E1E]', 'text-white', 'shadow-md', 'shadow-emerald-950/5');
+                pill.classList.remove('bg-white', 'text-[#1C2E1E]', 'border', 'border-[#F1F3F1]', 'hover:bg-[#F1F3F1]/55');
+            }
+            
+            // Update feedback
+            if (selectedServices.length === 0) {
+                placeholderText.classList.remove('hidden');
+                selectionBanner.classList.add('hidden');
+            } else {
+                placeholderText.classList.add('hidden');
+                selectionBanner.classList.remove('hidden');
+                selectionText.textContent = 'Ready to inquire about: ' + selectedServices.join(', ');
+            }
+        });
+    });
+});
+</script>
+
+<script>
+    // Mobile menu toggle functionality
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (mobileMenuToggle && navLinks) {
+        mobileMenuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const navLinksItems = navLinks.querySelectorAll('.nav-link');
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+    }
 </script>
 <script type="module">
     import * as THREE from 'https://esm.sh/three@0.160.0';
@@ -886,9 +1255,6 @@
         uniform float uTime;
         uniform float uMorph;
         uniform float uPixelRatio;
-        uniform vec3 uMousePos;
-        uniform float uMouseRadius;
-        uniform float uMouseStrength;
         
         attribute float aSize;
         attribute vec3 aColor;
@@ -917,14 +1283,6 @@
             // Subtle ambient movement
             float breathing = sin(uTime * 0.5 + aRandom * 50.0) * 0.1;
             pos += normalize(pos) * breathing;
-            
-            // Mouse repulsion effect
-            float distToMouse = distance(pos, uMousePos);
-            if(distToMouse < uMouseRadius) {
-                float repulsionStrength = (1.0 - distToMouse / uMouseRadius) * uMouseStrength;
-                vec3 dir = normalize(pos - uMousePos);
-                pos += dir * repulsionStrength;
-            }
             
             vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
             
@@ -1025,10 +1383,7 @@
         uniforms: {
             uTime: { value: 0 },
             uMorph: { value: 0 },
-            uPixelRatio: { value: renderer.getPixelRatio() },
-            uMousePos: { value: new THREE.Vector3(9999, 9999, 9999) },
-            uMouseRadius: { value: 3.0 },
-            uMouseStrength: { value: 2.0 }
+            uPixelRatio: { value: renderer.getPixelRatio() }
         },
         transparent: true,
         blending: THREE.AdditiveBlending,
@@ -1037,27 +1392,6 @@
 
     const particles = new THREE.Points(geometry, material);
     scene.add(particles);
-
-    // --- MOUSE TRACKING FOR REPULSION ---
-    const mouse = new THREE.Vector2();
-    const raycaster = new THREE.Raycaster();
-    const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-    const targetMousePos = new THREE.Vector3(9999, 9999, 9999);
-    const currentMousePos = new THREE.Vector3(9999, 9999, 9999);
-    const mouseLerpFactor = 0.1;
-
-    window.addEventListener('mousemove', (event) => {
-        mouse.x = (event.clientX / width) * 2 - 1;
-        mouse.y = -(event.clientY / height) * 2 + 1;
-
-        raycaster.setFromCamera(mouse, camera);
-        const intersection = new THREE.Vector3();
-        raycaster.ray.intersectPlane(plane, intersection);
-        
-        if (intersection) {
-            targetMousePos.copy(intersection);
-        }
-    });
 
     // --- POST PROCESSING ---
     const composer = new EffectComposer(renderer);
@@ -1146,6 +1480,52 @@
         ease: "linear"
     });
 
+    // White Reveal Transition Animation
+    const whiteOverlay = document.getElementById('white-reveal-overlay');
+
+    // White overlay slides up to cover screen
+    gsap.to(whiteOverlay, {
+        scrollTrigger: {
+            trigger: "#sec-1",
+            start: "bottom bottom",
+            end: "bottom top",
+            scrub: 1.5,
+            invalidateOnRefresh: true
+        },
+        translateY: "0%",
+        ease: "power2.inOut"
+    });
+
+    // Change navigation button color when third section is visible
+    const navButton = document.querySelector('.start-project-button');
+    if (navButton) {
+        gsap.to(navButton, {
+            scrollTrigger: {
+                trigger: "#sec-3",
+                start: "top 50%",
+                end: "top 20%",
+                scrub: 1,
+                onEnter: () => {
+                    navButton.style.background = '#050505';
+                    navButton.style.color = '#ffffff';
+                },
+                onLeave: () => {
+                    navButton.style.background = 'linear-gradient(135deg, var(--accent), #7a5cff)';
+                    navButton.style.color = '#ffffff';
+                },
+                onEnterBack: () => {
+                    navButton.style.background = '#050505';
+                    navButton.style.color = '#ffffff';
+                },
+                onLeaveBack: () => {
+                    navButton.style.background = 'linear-gradient(135deg, var(--accent), #7a5cff)';
+                    navButton.style.color = '#ffffff';
+                }
+            },
+            ease: "power2.inOut"
+        });
+    }
+
     // Update real-time metadata
     function updateMeta() {
         const now = new Date();
@@ -1180,10 +1560,6 @@
         const elapsed = clock.getElapsedTime();
         material.uniforms.uTime.value = elapsed;
         material.uniforms.uMorph.value = morphObj.value;
-        
-        // Smooth mouse position interpolation for fluid repulsion
-        currentMousePos.lerp(targetMousePos, mouseLerpFactor);
-        material.uniforms.uMousePos.value.copy(currentMousePos);
         
         particles.rotation.y += 0.001;
         particles.rotation.z += 0.0005;
