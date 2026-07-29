@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import CardSwap, { Card } from '../components/CardSwap.jsx'
+import GradientText from '../components/GradientText.jsx'
 import { Sparkles } from 'lucide-react'
 
 const fadeUp = {
@@ -51,14 +52,17 @@ export default function TranscendenceHero() {
             fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
             lineHeight: '1.2',
             letterSpacing: '0.02em',
-            background: 'linear-gradient(90deg, #6D5DF6 0%, #C026D3 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
             fontWeight: 700,
             textTransform: 'uppercase'
           }}
         >
-          Take Your Businesses to Greater Heights With Our Web Development Services
+          <GradientText
+            colors={["#6D5DF6", "#C026D3", "#6D5DF6"]}
+            animationSpeed={3}
+            showBorder={false}
+          >
+            Take Your Businesses to Greater Heights With Our Web Development Services
+          </GradientText>
         </motion.h2>
       </div>
 
@@ -78,8 +82,7 @@ export default function TranscendenceHero() {
           easing="elastic"
         >
           <Card>
-            <div style={{ padding: '24px', color: 'white', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <Sparkles className="size-6 mb-4" style={{ color: '#64748B' }} />
+            <div style={{ padding: '24px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#FFFFFF', borderRadius: '12px' }}>
               <h3 style={{ fontSize: '1.5rem', fontWeight: 600, background: 'linear-gradient(90deg, #6D5DF6 0%, #C026D3 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '12px', fontFamily: 'Space Grotesk, sans-serif' }}>Branding Strategy</h3>
               <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: '#475569', fontFamily: 'Space Grotesk, sans-serif' }}>
                 Cogneiss's strategic approach integrates market insights, user needs, and business goals to drive innovation and competitive advantage. Talk to our team for sustainable growth with impactful solutions.
@@ -87,8 +90,7 @@ export default function TranscendenceHero() {
             </div>
           </Card>
           <Card>
-            <div style={{ padding: '24px', color: 'white', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <Sparkles className="size-6 mb-4" style={{ color: '#64748B' }} />
+            <div style={{ padding: '24px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#FFFFFF', borderRadius: '12px' }}>
               <h3 style={{ fontSize: '1.5rem', fontWeight: 600, background: 'linear-gradient(90deg, #6D5DF6 0%, #C026D3 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '12px', fontFamily: 'Space Grotesk, sans-serif' }}>Mobile App Development</h3>
               <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: '#475569', fontFamily: 'Space Grotesk, sans-serif' }}>
                 Cogneiss excels in mobile app development by using cutting-edge technologies and agile methodologies to create high-performance, scalable, and user-friendly applications. We made fast, safe, and reliable apps for diverse platforms and devices.
@@ -96,8 +98,7 @@ export default function TranscendenceHero() {
             </div>
           </Card>
           <Card>
-            <div style={{ padding: '24px', color: 'white', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <Sparkles className="size-6 mb-4" style={{ color: '#64748B' }} />
+            <div style={{ padding: '24px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#FFFFFF', borderRadius: '12px' }}>
               <h3 style={{ fontSize: '1.5rem', fontWeight: 600, background: 'linear-gradient(90deg, #6D5DF6 0%, #C026D3 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '12px', fontFamily: 'Space Grotesk, sans-serif' }}>Web Development</h3>
               <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: '#475569', fontFamily: 'Space Grotesk, sans-serif' }}>
                 Cogneiss delivers bespoke web solutions, harnessing the latest web technologies and best practices to design and develop dynamic, responsive digital solutions. With us, you elevate brand presence, enhance user experience, and drive business outcomes.

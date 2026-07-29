@@ -10,7 +10,7 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
     if (!scrollWrapperRef.current) return
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 0.8,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
@@ -27,7 +27,7 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
         trigger: scrollWrapperRef.current,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 1.5,
+        scrub: 0.8,
         onUpdate: (self) => {
           if (particleFieldRef.current) {
             particleFieldRef.current.setMorph(self.progress * 3)
@@ -47,7 +47,7 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
       if (heading) {
         sectionTriggers.push(
           gsap.to(heading, {
-            scrollTrigger: { trigger: section, start: 'top 80%', end: 'top 20%', scrub: 1.4 },
+            scrollTrigger: { trigger: section, start: 'top 80%', end: 'top 20%', scrub: 0.6 },
             opacity: 1,
             filter: 'blur(0px)',
             y: 0,
@@ -62,7 +62,7 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
       if (sub) {
         sectionTriggers.push(
           gsap.to(sub, {
-            scrollTrigger: { trigger: section, start: 'top 60%', end: 'top 5%', scrub: 1.2 },
+            scrollTrigger: { trigger: section, start: 'top 60%', end: 'top 5%', scrub: 0.5 },
             opacity: 1,
             y: 0,
             duration: 1.8,
@@ -110,7 +110,7 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
           trigger: '#sec-3',
           start: 'top bottom',
           end: 'top center',
-          scrub: 1.5,
+          scrub: 0.5,
         },
         opacity: 0,
       })
@@ -124,7 +124,7 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
           trigger: '#sec-3',
           start: 'top bottom',
           end: 'top top',
-          scrub: 1.5,
+          scrub: 0.5,
           invalidateOnRefresh: true,
         },
         translateY: '0%',
@@ -142,7 +142,7 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
           trigger: transcendenceSection,
           start: 'top bottom',
           end: 'top center',
-          scrub: 2,
+          scrub: 0.5,
         },
         opacity: 0,
         scale: 0.95,
@@ -159,7 +159,7 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
           trigger: '#sec-3',
           start: 'top 50%',
           end: 'top 20%',
-          scrub: 1,
+          scrub: 0.5,
           onEnter: () => {
             navButton.style.background = '#050505'
             navButton.style.color = '#ffffff'
@@ -188,7 +188,7 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
           trigger: scrollWrapperRef.current,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 2,
+          scrub: 0.8,
         },
         x: 5,
         z: 12,
