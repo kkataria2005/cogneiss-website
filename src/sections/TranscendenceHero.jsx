@@ -1,5 +1,5 @@
-import { motion, useState } from 'react'
-import DisplayCards from '../components/ui/display-cards.jsx'
+import { motion } from 'framer-motion'
+import CardSwap, { Card } from '../components/CardSwap.jsx'
 import { Sparkles } from 'lucide-react'
 
 const fadeUp = {
@@ -12,63 +12,6 @@ const fadeUp = {
 }
 
 export default function TranscendenceHero() {
-  const [activeCard, setActiveCard] = useState(0)
-
-  const getCardClassName = (index) => {
-    const baseClasses = "[grid-area:stack] before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-border before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-background/50 grayscale-[100%] hover:before:opacity-0 before:transition-opacity before:duration-700 hover:grayscale-0 before:left-0 before:top-0 cursor-pointer"
-    
-    if (index === activeCard) {
-      return `${baseClasses} hover:-translate-y-10`
-    }
-    
-    const positions = [
-      { x: 8, y: 8, hover: '-translate-y-1' },
-      { x: 16, y: 16, hover: 'translate-y-10' }
-    ]
-    
-    const posIndex = index > activeCard ? index - 1 : index
-    const pos = positions[posIndex] || positions[0]
-    
-    return `${baseClasses} translate-x-${pos.x} translate-y-${pos.y} hover:${pos.hover}`
-  }
-
-  const handleCardClick = (index) => {
-    setActiveCard(index)
-  }
-
-  const cards = [
-    {
-      icon: <Sparkles className="size-4 text-blue-300" />,
-      title: "Branding Strategy",
-      description: "Cogneiss's strategic approach integrates market insights, user needs, and business goals to drive innovation and competitive advantage. Talk to our team for sustainable growth with impactful solutions.",
-      date: "Learn more",
-      iconClassName: "text-blue-500",
-      titleClassName: "text-blue-500",
-      className: getCardClassName(0),
-      onClick: () => handleCardClick(0),
-    },
-    {
-      icon: <Sparkles className="size-4 text-blue-300" />,
-      title: "Mobile App Development",
-      description: "Cogneiss excels in mobile app development by using cutting-edge technologies and agile methodologies to create high-performance, scalable, and user-friendly applications. We made fast, safe, and reliable apps for diverse platforms and devices.",
-      date: "",
-      iconClassName: "text-blue-500",
-      titleClassName: "text-blue-500",
-      className: getCardClassName(1),
-      onClick: () => handleCardClick(1),
-    },
-    {
-      icon: <Sparkles className="size-4 text-blue-300" />,
-      title: "Web Development",
-      description: "Cogneiss delivers bespoke web solutions, harnessing the latest web technologies and best practices to design and develop dynamic, responsive digital solutions. With us, you elevate brand presence, enhance user experience, and drive business outcomes.",
-      date: "",
-      iconClassName: "text-blue-500",
-      titleClassName: "text-blue-500",
-      className: getCardClassName(2),
-      onClick: () => handleCardClick(2),
-    },
-  ]
-
   return (
     <section 
       className="section-container relative w-full min-h-screen overflow-hidden" 
@@ -92,56 +35,76 @@ export default function TranscendenceHero() {
         </video>
       </div>
 
-      {/* Display Cards - positioned in specific area */}
+      {/* Heading - above cards */}
       <div 
         className="relative z-10"
-        style={{ position: 'absolute', top: '35%', left: '10%', transform: 'translateY(-50%)' }}
+        style={{ position: 'absolute', top: '25%', left: '10%', maxWidth: '800px' }}
       >
-        <DisplayCards cards={cards} />
-      </div>
-
-      {/* Heading */}
-      <div 
-        className="relative z-10"
-        style={{ position: 'absolute', top: '15%', left: '10%', maxWidth: '600px' }}
-      >
-        <motion.h1
+        <motion.h2
           custom={0}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
+          className="editorial-heading"
           style={{ 
-            fontFamily: 'var(--font-heading)',
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
-            lineHeight: '1.1',
-            letterSpacing: '-0.02em',
-            color: '#192837',
-            fontWeight: 'bold'
+            lineHeight: '1.2',
+            letterSpacing: '0.02em',
+            background: 'linear-gradient(90deg, #6D5DF6 0%, #C026D3 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            fontWeight: 700,
+            textTransform: 'uppercase'
           }}
         >
-          STOP THE SCROLL START TO ENGAGE
-        </motion.h1>
-        <motion.h2
-          custom={1}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          style={{ 
-            fontFamily: 'var(--font-heading)',
-            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-            lineHeight: '1.1',
-            letterSpacing: '-0.02em',
-            color: '#192837',
-            fontWeight: 'bold',
-            marginTop: '1rem'
-          }}
-        >
-          Take Your
-          <br />
-          Businesses
-          <br />
-          to Greater Heights With Our Web Development Services
+          Take Your Businesses to Greater Heights With Our Web Development Services
         </motion.h2>
+      </div>
+
+      {/* CardSwap - positioned below heading */}
+      <div 
+        className="relative z-10"
+        style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '100%', height: '100%' }}
+      >
+        <CardSwap
+          width={400}
+          height={300}
+          cardDistance={60}
+          verticalDistance={70}
+          delay={5000}
+          pauseOnHover={false}
+          skewAmount={6}
+          easing="elastic"
+        >
+          <Card>
+            <div style={{ padding: '24px', color: 'white', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <Sparkles className="size-6 mb-4" style={{ color: '#64748B' }} />
+              <h3 style={{ fontSize: '1.5rem', fontWeight: 600, background: 'linear-gradient(90deg, #6D5DF6 0%, #C026D3 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '12px', fontFamily: 'Space Grotesk, sans-serif' }}>Branding Strategy</h3>
+              <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: '#475569', fontFamily: 'Space Grotesk, sans-serif' }}>
+                Cogneiss's strategic approach integrates market insights, user needs, and business goals to drive innovation and competitive advantage. Talk to our team for sustainable growth with impactful solutions.
+              </p>
+            </div>
+          </Card>
+          <Card>
+            <div style={{ padding: '24px', color: 'white', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <Sparkles className="size-6 mb-4" style={{ color: '#64748B' }} />
+              <h3 style={{ fontSize: '1.5rem', fontWeight: 600, background: 'linear-gradient(90deg, #6D5DF6 0%, #C026D3 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '12px', fontFamily: 'Space Grotesk, sans-serif' }}>Mobile App Development</h3>
+              <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: '#475569', fontFamily: 'Space Grotesk, sans-serif' }}>
+                Cogneiss excels in mobile app development by using cutting-edge technologies and agile methodologies to create high-performance, scalable, and user-friendly applications. We made fast, safe, and reliable apps for diverse platforms and devices.
+              </p>
+            </div>
+          </Card>
+          <Card>
+            <div style={{ padding: '24px', color: 'white', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <Sparkles className="size-6 mb-4" style={{ color: '#64748B' }} />
+              <h3 style={{ fontSize: '1.5rem', fontWeight: 600, background: 'linear-gradient(90deg, #6D5DF6 0%, #C026D3 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '12px', fontFamily: 'Space Grotesk, sans-serif' }}>Web Development</h3>
+              <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: '#475569', fontFamily: 'Space Grotesk, sans-serif' }}>
+                Cogneiss delivers bespoke web solutions, harnessing the latest web technologies and best practices to design and develop dynamic, responsive digital solutions. With us, you elevate brand presence, enhance user experience, and drive business outcomes.
+              </p>
+            </div>
+          </Card>
+        </CardSwap>
       </div>
     </section>
   )

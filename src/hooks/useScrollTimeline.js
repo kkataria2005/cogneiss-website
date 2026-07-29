@@ -71,15 +71,28 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
         )
       }
 
-      sectionTriggers.push(
-        ScrollTrigger.create({
-          trigger: section,
-          start: 'top top',
-          end: '+=100%',
-          pin: true,
-          pinSpacing: true,
-        })
-      )
+      // Skip pinning for sec-1 since it has its own horizontal scroll animation
+      if (section.id === 'sec-1') {
+        sectionTriggers.push(
+          ScrollTrigger.create({
+            trigger: section,
+            start: 'top top',
+            end: '+=300%',
+            pin: true,
+            pinSpacing: true,
+          })
+        )
+      } else {
+        sectionTriggers.push(
+          ScrollTrigger.create({
+            trigger: section,
+            start: 'top top',
+            end: '+=100%',
+            pin: true,
+            pinSpacing: true,
+          })
+        )
+      }
     })
 
     const scannerTween = gsap.to('#scanner', {
@@ -156,7 +169,7 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
             navButton.style.color = '#ffffff'
           },
           onEnterBack: () => {
-            navButton.style.background = '#050505'
+            navButton.style.background = '#050509'
             navButton.style.color = '#ffffff'
           },
           onLeaveBack: () => {
