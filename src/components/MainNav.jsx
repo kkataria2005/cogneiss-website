@@ -10,8 +10,8 @@ export default function MainNav() {
       const thirdSection = document.getElementById('sec-3')
       if (thirdSection) {
         const rect = thirdSection.getBoundingClientRect()
-        const isInThirdSection = rect.top <= 100 && rect.bottom >= 100
-        setIsThirdSection(isInThirdSection)
+        const isInOrPastThirdSection = rect.top <= 100
+        setIsThirdSection(isInOrPastThirdSection)
       }
     }
 
@@ -48,18 +48,6 @@ export default function MainNav() {
         <a href="#about" className="nav-link" style={isThirdSection ? { color: '#0F172A' } : {}}>About</a>
         <a href="#contact" className="nav-link" style={isThirdSection ? { color: '#0F172A' } : {}}>Contact</a>
         <button className="nav-button start-project-button">Start Your Project</button>
-        <div className="theme-toggle">
-          <label className="switch-container">
-            <input type="checkbox" />
-            <div className="switch">
-              <div className="toggle">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M15.88 12l-5.3 5.29a1 1 0 01-1.41-1.42L13.05 12 9.17 8.12a1 1 0 111.41-1.41l5.3 5.29a1 1 0 010 1.42z" />
-                </svg>
-              </div>
-            </div>
-          </label>
-        </div>
       </div>
     </nav>
   )

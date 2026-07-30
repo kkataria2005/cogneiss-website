@@ -24,10 +24,6 @@ export default function SymmetrySection() {
   return (
     <section id="sec-1">
       <div id="symmetry-scroll">
-        <section className="intro-section">
-          <h1 className="impact editorial-heading">Our Recent Work</h1>
-        </section>
-
         <div ref={containerRef} className="scroll-container">
           <div className="sticky-wrapper">
             <motion.div className="gallery" style={{ x }}>
@@ -47,6 +43,9 @@ export default function SymmetrySection() {
                 </div>
               ))}
             </motion.div>
+            <motion.div className="gallery-heading" style={{ x }}>
+              <h1>Our Recent<br />Work</h1>
+            </motion.div>
           </div>
         </div>
       </div>
@@ -61,28 +60,6 @@ export default function SymmetrySection() {
           overflow: visible;
           position: relative;
           z-index: 1;
-        }
-
-        .intro-section {
-          height: 50vh;
-          display: flex;
-          flex-direction: column;
-          justify-content: flex-end;
-          align-items: center;
-          text-align: center;
-          padding-bottom: 40px;
-          position: relative;
-          z-index: 2;
-        }
-
-        .intro-section h1 {
-          font-size: clamp(36px, 8vw, 72px);
-          color: rgba(255, 255, 255, 0.9);
-          margin: 0;
-          text-transform: uppercase;
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 700;
-          letter-spacing: '0.3em';
         }
 
         .scroll-container {
@@ -107,6 +84,30 @@ export default function SymmetrySection() {
           display: flex;
           gap: 30px;
           will-change: transform;
+        }
+
+        .gallery-heading {
+          position: absolute;
+          left: -450px;
+          top: 35%;
+          transform: translateY(-50%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+        }
+
+        .gallery-heading h1 {
+          font-size: clamp(24px, 4vw, 42px);
+          font-weight: 400;
+          color: rgba(255, 255, 255, 0.9);
+          margin: 0;
+          text-transform: uppercase;
+          font-family: 'Syncopate', sans-serif;
+          letter-spacing: 0em;
+          text-align: center;
+          white-space: normal;
+          line-height: 1.4;
         }
 
         .gallery-item {
@@ -163,6 +164,16 @@ export default function SymmetrySection() {
 
           .gallery {
             gap: 15px;
+          }
+
+          .gallery-heading {
+            left: -300px;
+            top: 35%;
+          }
+
+          .gallery-heading h1 {
+            font-size: 24px;
+            letter-spacing: 0.05em;
           }
 
           .gallery-item {

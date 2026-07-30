@@ -5,6 +5,7 @@ import ParticleField from './three/ParticleField.jsx'
 import InceptionSection from './sections/InceptionSection.jsx'
 import SymmetrySection from './sections/SymmetrySection.jsx'
 import TranscendenceHero from './sections/TranscendenceHero.jsx'
+import SpotlightSection from './sections/SpotlightSection.jsx'
 import CtaSection from './sections/CtaSection.jsx'
 import { useScrollTimeline } from './hooks/useScrollTimeline.js'
 
@@ -37,6 +38,7 @@ export default function App() {
         <InceptionSection />
         <SymmetrySection />
         <TranscendenceHero />
+        <SpotlightSection />
       </div>
       <CtaSection />
     </>

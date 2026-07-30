@@ -72,12 +72,23 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
       }
 
       // Skip pinning for sec-1 since it has its own horizontal scroll animation
+      // Skip pinning for sec-4 since it has wrapper animation
       if (section.id === 'sec-1') {
         sectionTriggers.push(
           ScrollTrigger.create({
             trigger: section,
             start: 'top top',
             end: '+=300%',
+            pin: true,
+            pinSpacing: true,
+          })
+        )
+      } else if (section.id === 'sec-4') {
+        sectionTriggers.push(
+          ScrollTrigger.create({
+            trigger: section,
+            start: 'top top',
+            end: '+=100%',
             pin: true,
             pinSpacing: true,
           })
@@ -151,6 +162,30 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
       })
     }
 
+    // Wrapper animation for transition from sec-3 to sec-4
+    const spotlightSection = document.querySelector('#sec-4')
+    const spotlightOuterWrapper = document.querySelector('#sec-4 .wrapper-outer')
+    const spotlightInnerWrapper = document.querySelector('#sec-4 .wrapper-inner')
+    let spotlightWrapperTween = null
+
+    if (spotlightOuterWrapper && spotlightInnerWrapper) {
+      gsap.set(spotlightOuterWrapper, { yPercent: 100 })
+      gsap.set(spotlightInnerWrapper, { yPercent: -100 })
+
+      spotlightWrapperTween = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#sec-3',
+          start: 'bottom top',
+          end: 'bottom top+=100%',
+          scrub: true,
+        },
+      })
+
+      spotlightWrapperTween
+        .to(spotlightOuterWrapper, { yPercent: 0, duration: 1.25, ease: 'power1.inOut' }, 0)
+        .to(spotlightInnerWrapper, { yPercent: 0, duration: 1.25, ease: 'power1.inOut' }, 0)
+    }
+
     const navButton = document.querySelector('.start-project-button')
     let navButtonTrigger = null
     if (navButton) {
@@ -215,6 +250,10 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
       if (sectionTransitionTween) {
         sectionTransitionTween.scrollTrigger?.kill()
         sectionTransitionTween.kill()
+      }
+      if (spotlightWrapperTween) {
+        spotlightWrapperTween.scrollTrigger?.kill()
+        spotlightWrapperTween.kill()
       }
       if (navButtonTrigger) {
         navButtonTrigger.scrollTrigger?.kill()

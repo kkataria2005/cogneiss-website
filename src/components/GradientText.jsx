@@ -10,7 +10,8 @@ export default function GradientText({
   showBorder = false,
   direction = 'horizontal',
   pauseOnHover = false,
-  yoyo = true
+  yoyo = true,
+  style = {}
 }) {
   const [isPaused, setIsPaused] = useState(false);
   const progress = useMotionValue(0);
@@ -88,7 +89,7 @@ export default function GradientText({
       onMouseLeave={handleMouseLeave}
     >
       {showBorder && <motion.div className="gradient-overlay" style={{ ...gradientStyle, backgroundPosition }} />}
-      <motion.div className="text-content" style={{ ...gradientStyle, backgroundPosition }}>
+      <motion.div className="text-content" style={{ ...gradientStyle, backgroundPosition, ...style }}>
         {children}
       </motion.div>
     </motion.div>
