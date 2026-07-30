@@ -141,288 +141,281 @@ export default function SpotlightSection() {
         backgroundColor: 'rgba(255, 255, 255, 0.4)',
         zIndex: 1
       }} />
-      <div className="wrapper-outer" style={{
+      <div style={{
         width: '100%',
         height: '100%',
-        overflow: 'hidden',
         position: 'relative',
         zIndex: 2
       }}>
-        <div className="wrapper-inner" style={{
-          width: '100%',
-          height: '100%',
-          overflow: 'hidden'
+        <div style={{
+          minHeight: '100vh',
+          paddingTop: '200px',
+          paddingBottom: '100px',
+          paddingLeft: '20px',
+          paddingRight: '20px',
+          backgroundColor: 'transparent',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'flex-start',
+          alignItems: 'center'
         }}>
-          <div style={{
-            minHeight: '100vh',
-            paddingTop: '200px',
-            paddingBottom: '100px',
-            paddingLeft: '20px',
-            paddingRight: '20px',
-            backgroundColor: 'transparent',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'flex-start',
-            alignItems: 'center'
-          }}>
-            <GradientText
-              colors={['#6D5DF6', '#C026D3']}
-              animationSpeed={3}
-              style={{
-                fontSize: 'clamp(32px, 5vw, 56px)',
-                fontWeight: 700,
-                margin: '0 0 30px 0',
-                textTransform: 'uppercase',
-                fontFamily: 'Syncopate, sans-serif',
-                letterSpacing: '0.05em',
-                textAlign: 'center'
-              }}
-            >
-              Process we follow
-            </GradientText>
-            <p style={{
-              fontSize: '1rem',
-              lineHeight: 1.6,
-              color: '#64748B',
-              fontFamily: 'Space Grotesk, sans-serif',
-              textAlign: 'center',
-              maxWidth: '800px',
-              margin: '0 auto 60px auto',
-              fontWeight: 400
-            }}>
-              Our proven methodology ensures successful project delivery through a structured approach that combines creativity with strategic thinking.
-            </p>
-            <div style={{
-              display: 'flex',
-              gap: '60px',
-              flexWrap: 'nowrap',
-              justifyContent: 'center',
-              maxWidth: '1400px',
-              width: '100%',
-              marginTop: '60px',
-              padding: '0 40px'
-            }}>
-              <SpotlightCard
-                className="service-card"
-                spotlightColor="rgba(109, 93, 246, 0.3)"
-                style={{ flex: '1 1 350px', maxWidth: '450px', minHeight: '300px' }}
-              >
-                <h3 style={{
-                  fontSize: '2rem',
-                  fontWeight: 700,
-                  color: '#0F172A',
-                  margin: '0 0 20px 0',
-                  fontFamily: 'Space Grotesk, sans-serif'
-                }}>
-                  Discovery
-                </h3>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: '0 0 10px 0',
-                  fontWeight: 400
-                }}>
-                  • Research & Analysis
-                </h4>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: '0 0 10px 0',
-                  fontWeight: 400
-                }}>
-                  • User Interviews
-                </h4>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: '0 0 10px 0',
-                  fontWeight: 400
-                }}>
-                  • Competitor Analysis
-                </h4>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: 0,
-                  fontWeight: 400
-                }}>
-                  • Market Research
-                </h4>
-              </SpotlightCard>
-
-              <SpotlightCard
-                className="service-card"
-                spotlightColor="rgba(192, 38, 211, 0.3)"
-                style={{ flex: '1 1 350px', maxWidth: '450px', minHeight: '300px' }}
-              >
-                <h3 style={{
-                  fontSize: '2rem',
-                  fontWeight: 700,
-                  color: '#0F172A',
-                  margin: '0 0 20px 0',
-                  fontFamily: 'Space Grotesk, sans-serif'
-                }}>
-                  Strategy
-                </h3>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: '0 0 10px 0',
-                  fontWeight: 400
-                }}>
-                  • Goal Setting
-                </h4>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: '0 0 10px 0',
-                  fontWeight: 400
-                }}>
-                  • Roadmap Planning
-                </h4>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: '0 0 10px 0',
-                  fontWeight: 400
-                }}>
-                  • Resource Allocation
-                </h4>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: 0,
-                  fontWeight: 400
-                }}>
-                  • Risk Assessment
-                </h4>
-              </SpotlightCard>
-
-              <SpotlightCard
-                className="service-card"
-                spotlightColor="rgba(16, 185, 129, 0.3)"
-                style={{ flex: '1 1 350px', maxWidth: '450px', minHeight: '300px' }}
-              >
-                <h3 style={{
-                  fontSize: '2rem',
-                  fontWeight: 700,
-                  color: '#0F172A',
-                  margin: '0 0 20px 0',
-                  fontFamily: 'Space Grotesk, sans-serif'
-                }}>
-                  Execution
-                </h3>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: '0 0 10px 0',
-                  fontWeight: 400
-                }}>
-                  • Development
-                </h4>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: '0 0 10px 0',
-                  fontWeight: 400
-                }}>
-                  • Testing & QA
-                </h4>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: '0 0 10px 0',
-                  fontWeight: 400
-                }}>
-                  • Deployment
-                </h4>
-                <h4 style={{
-                  fontSize: '0.95rem',
-                  lineHeight: 1.6,
-                  color: '#475569',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  margin: 0,
-                  fontWeight: 400
-                }}>
-                  • Post-Launch Support
-                </h4>
-              </SpotlightCard>
-            </div>
-            <h2 style={{
-              fontSize: 'clamp(28px, 4vw, 48px)',
+          <GradientText
+            colors={['#6D5DF6', '#C026D3']}
+            animationSpeed={3}
+            style={{
+              fontSize: 'clamp(32px, 5vw, 56px)',
               fontWeight: 700,
-              background: 'linear-gradient(90deg, #6D5DF6, #C026D3)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-              margin: '80px 0 40px 0',
+              margin: '0 0 30px 0',
               textTransform: 'uppercase',
               fontFamily: 'Syncopate, sans-serif',
               letterSpacing: '0.05em',
               textAlign: 'center'
-            }}>
-              Industries we work with
-            </h2>
-            <div style={{ width: '100%', marginTop: '40px' }}>
-              <LogoLoop
-                logos={industryLogos}
-                speed={80}
-                direction="left"
-                logoHeight={48}
-                gap={60}
-                hoverSpeed={0}
-                scaleOnHover
-                fadeOut
-                fadeOutColor="#FFFFFF"
-                ariaLabel="Industry logos"
-              />
-            </div>
-            <div style={{ marginTop: '120px', textAlign: 'center' }}>
+            }}
+          >
+            Process we follow
+          </GradientText>
+          <p style={{
+            fontSize: '1rem',
+            lineHeight: 1.6,
+            color: '#64748B',
+            fontFamily: 'Space Grotesk, sans-serif',
+            textAlign: 'center',
+            maxWidth: '800px',
+            margin: '0 auto 60px auto',
+            fontWeight: 400
+          }}>
+            Our proven methodology ensures successful project delivery through a structured approach that combines creativity with strategic thinking.
+          </p>
+          <div style={{
+            display: 'flex',
+            gap: '60px',
+            flexWrap: 'nowrap',
+            justifyContent: 'center',
+            maxWidth: '1400px',
+            width: '100%',
+            marginTop: '60px',
+            padding: '0 40px'
+          }}>
+            <SpotlightCard
+              className="service-card"
+              spotlightColor="rgba(109, 93, 246, 0.3)"
+              style={{ flex: '1 1 350px', maxWidth: '450px', minHeight: '300px' }}
+            >
               <h3 style={{
-                fontSize: '1.25rem',
-                fontWeight: 500,
-                color: '#64748B',
-                fontFamily: 'Space Grotesk, sans-serif',
-                marginBottom: '20px'
+                fontSize: '2rem',
+                fontWeight: 700,
+                color: '#0F172A',
+                margin: '0 0 20px 0',
+                fontFamily: 'Space Grotesk, sans-serif'
               }}>
-                We specialize in
+                Discovery
               </h3>
-              <RotatingText
-                texts={['Web Development', 'Mobile Apps', 'UI/UX Design', 'Digital Strategy']}
-                mainClassName="rotating-text"
-                staggerFrom={"first"}
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: "-120%", opacity: 0 }}
-                staggerDuration={0.05}
-                splitLevelClassName="overflow-hidden"
-                transition={{ type: "spring", damping: 30, stiffness: 400 }}
-                rotationInterval={2500}
-                elementLevelClassName="rotating-char"
-              />
-            </div>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: '0 0 10px 0',
+                fontWeight: 400
+              }}>
+                • Research & Analysis
+              </h4>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: '0 0 10px 0',
+                fontWeight: 400
+              }}>
+                • User Interviews
+              </h4>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: '0 0 10px 0',
+                fontWeight: 400
+              }}>
+                • Competitor Analysis
+              </h4>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: 0,
+                fontWeight: 400
+              }}>
+                • Requirements Gathering
+              </h4>
+            </SpotlightCard>
+
+            <SpotlightCard
+              className="service-card"
+              spotlightColor="rgba(192, 38, 211, 0.3)"
+              style={{ flex: '1 1 350px', maxWidth: '450px', minHeight: '300px' }}
+            >
+              <h3 style={{
+                fontSize: '2rem',
+                fontWeight: 700,
+                color: '#0F172A',
+                margin: '0 0 20px 0',
+                fontFamily: 'Space Grotesk, sans-serif'
+              }}>
+                Design
+              </h3>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: '0 0 10px 0',
+                fontWeight: 400
+              }}>
+                • Wireframing
+              </h4>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: '0 0 10px 0',
+                fontWeight: 400
+              }}>
+                • UI/UX Design
+              </h4>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: '0 0 10px 0',
+                fontWeight: 400
+              }}>
+                • Prototyping
+              </h4>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: 0,
+                fontWeight: 400
+              }}>
+                • Design System
+              </h4>
+            </SpotlightCard>
+
+            <SpotlightCard
+              className="service-card"
+              spotlightColor="rgba(16, 185, 129, 0.3)"
+              style={{ flex: '1 1 350px', maxWidth: '450px', minHeight: '300px' }}
+            >
+              <h3 style={{
+                fontSize: '2rem',
+                fontWeight: 700,
+                color: '#0F172A',
+                margin: '0 0 20px 0',
+                fontFamily: 'Space Grotesk, sans-serif'
+              }}>
+                Development
+              </h3>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: '0 0 10px 0',
+                fontWeight: 400
+              }}>
+                • Frontend Development
+              </h4>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: '0 0 10px 0',
+                fontWeight: 400
+              }}>
+                • Backend Development
+              </h4>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: '0 0 10px 0',
+                fontWeight: 400
+              }}>
+                • Integration
+              </h4>
+              <h4 style={{
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
+                color: '#475569',
+                fontFamily: 'Space Grotesk, sans-serif',
+                margin: 0,
+                fontWeight: 400
+              }}>
+                • Post-Launch Support
+              </h4>
+            </SpotlightCard>
+          </div>
+          <h2 style={{
+            fontSize: 'clamp(28px, 4vw, 48px)',
+            fontWeight: 700,
+            background: 'linear-gradient(90deg, #6D5DF6, #C026D3)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+            margin: '80px 0 40px 0',
+            textTransform: 'uppercase',
+            fontFamily: 'Syncopate, sans-serif',
+            letterSpacing: '0.05em',
+            textAlign: 'center'
+          }}>
+            Industries we work with
+          </h2>
+          <div style={{ width: '100%', marginTop: '40px' }}>
+            <LogoLoop
+              logos={industryLogos}
+              speed={80}
+              direction="left"
+              logoHeight={48}
+              gap={60}
+              hoverSpeed={0}
+              scaleOnHover
+              fadeOut
+              fadeOutColor="#FFFFFF"
+              ariaLabel="Industry logos"
+            />
+          </div>
+          <div style={{ marginTop: '120px', textAlign: 'center' }}>
+            <h3 style={{
+              fontSize: '1.25rem',
+              fontWeight: 500,
+              color: '#64748B',
+              fontFamily: 'Space Grotesk, sans-serif',
+              marginBottom: '20px'
+            }}>
+              We specialize in
+            </h3>
+            <RotatingText
+              texts={['Web Development', 'Mobile Apps', 'UI/UX Design', 'Digital Strategy']}
+              mainClassName="rotating-text"
+              staggerFrom={"first"}
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "-120%", opacity: 0 }}
+              staggerDuration={0.05}
+              splitLevelClassName="overflow-hidden"
+              transition={{ type: "spring", damping: 30, stiffness: 400 }}
+              rotationInterval={2500}
+              elementLevelClassName="rotating-char"
+            />
           </div>
         </div>
       </div>

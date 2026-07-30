@@ -162,30 +162,6 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
       })
     }
 
-    // Wrapper animation for transition from sec-3 to sec-4
-    const spotlightSection = document.querySelector('#sec-4')
-    const spotlightOuterWrapper = document.querySelector('#sec-4 .wrapper-outer')
-    const spotlightInnerWrapper = document.querySelector('#sec-4 .wrapper-inner')
-    let spotlightWrapperTween = null
-
-    if (spotlightOuterWrapper && spotlightInnerWrapper) {
-      gsap.set(spotlightOuterWrapper, { yPercent: 100 })
-      gsap.set(spotlightInnerWrapper, { yPercent: -100 })
-
-      spotlightWrapperTween = gsap.timeline({
-        scrollTrigger: {
-          trigger: '#sec-3',
-          start: 'bottom top',
-          end: 'bottom top+=100%',
-          scrub: true,
-        },
-      })
-
-      spotlightWrapperTween
-        .to(spotlightOuterWrapper, { yPercent: 0, duration: 1.25, ease: 'power1.inOut' }, 0)
-        .to(spotlightInnerWrapper, { yPercent: 0, duration: 1.25, ease: 'power1.inOut' }, 0)
-    }
-
     const navButton = document.querySelector('.start-project-button')
     let navButtonTrigger = null
     if (navButton) {
@@ -250,10 +226,6 @@ export function useScrollTimeline({ scrollWrapperRef, particleFieldRef }) {
       if (sectionTransitionTween) {
         sectionTransitionTween.scrollTrigger?.kill()
         sectionTransitionTween.kill()
-      }
-      if (spotlightWrapperTween) {
-        spotlightWrapperTween.scrollTrigger?.kill()
-        spotlightWrapperTween.kill()
       }
       if (navButtonTrigger) {
         navButtonTrigger.scrollTrigger?.kill()
