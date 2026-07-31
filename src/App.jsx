@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import DecorativeOverlays from './components/DecorativeOverlays.jsx'
 import MainNav from './components/MainNav.jsx'
+import Footer from './components/Footer.jsx'
 import ParticleField from './three/ParticleField.jsx'
 import InceptionSection from './sections/InceptionSection.jsx'
 import SymmetrySection from './sections/SymmetrySection.jsx'
@@ -38,6 +39,7 @@ export default function App() {
         <SymmetrySection />
         <TranscendenceHero />
         <SpotlightSection />
+        <Footer />
       </div>
     </>
   )
